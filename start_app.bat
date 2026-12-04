@@ -1,25 +1,40 @@
 
 @echo off
-title Document Intelligence Launcher
+title Document Intelligence RAG
 
-echo ==========================================
-echo    DOCUMENT INTELLIGENCE RAG APPLICATION
-echo ==========================================
+set "PROJECT_DIR=D:\Lingesh\VS Code\Projects\GEN AI\RAG Application\document_rag_app"
+set "PYTHON=%PROJECT_DIR%\venv\Scripts\python.exe"
+
+cd /d "%PROJECT_DIR%"
+
+echo ========================================
+echo     DOCUMENT INTELLIGENCE RAG
+echo ========================================
+
+if not exist "%PYTHON%" (
+    echo ERROR: Python virtual environment not found!
+    pause
+    exit /b 1
+)
+
 echo.
-
-set "PROJECT_DIR=%~dp0"
-
 echo Starting FastAPI Backend...
-start "Document RAG Backend" /D "%PROJECT_DIR%" cmd /k "call venv\Scripts\activate.bat && uvicorn backend.main:app --reload"
 
-echo Waiting for backend to initialize...
-timeout /t 5 /nobreak >nul
+start "RAG Backend" "%PYTHON%" -m uvicorn backend.main:app --reload
+
+timeout /t 3 /nobreak >nul
 
 echo Starting Streamlit Frontend...
-start "Document RAG Frontend" /D "%PROJECT_DIR%" cmd /k "call venv\Scripts\activate.bat && streamlit run frontend/app.py"
+
+start "RAG Frontend" "%PYTHON%" -m streamlit run frontend/app.py --server.port 8502
 
 echo.
-echo Application startup commands sent!
-echo Keep both server windows open.
-echo.
-pause
+echo ========================================
+echo Application launch commands completed.
+echo ========================================
+echo Frontend: http://localhost:8502
+echo Backend:  http://127.0.0.1:8000
+echo ========================================
+
+timeout /t 5
+exit

@@ -14,8 +14,10 @@ from backend.database.operations import (
     get_suggested_questions,
     update_document_status,
 )
+
 from backend.services.ingestion import ingest_document
 from backend.services.vector_store import delete_document_vectors
+
 
 router = APIRouter(
     prefix="/api/documents",
@@ -73,7 +75,7 @@ async def upload_document(file: UploadFile = File(...)):
             file_path=file_path
         )
 
-        # Update status
+        # Update document status
         update_document_status(
             document_id=document_id,
             status="processing"
@@ -217,6 +219,7 @@ def preview_document(document_id: str):
 @router.delete("/{document_id}")
 def remove_document(document_id: str):
 
+    # Step 1: Find document in SQLite
     document = get_document(document_id)
 
     if not document:
@@ -225,19 +228,28 @@ def remove_document(document_id: str):
             detail="Document not found."
         )
 
-    file_path = Path(document.file_path).resolve()
+    # Preserve document information before deletion
+    filename = document.filename
+    stored_file_path = document.file_path
 
-    # Ensure the file belongs to uploads directory
+    # Step 2: Validate the physical file path
+    upload_root = UPLOAD_DIR.resolve()
+    file_path = Path(stored_file_path).resolve()
+
+    is_safe_path = False
+
     try:
-        file_path.relative_to(UPLOAD_DIR.resolve())
+        file_path.relative_to(upload_root)
+        is_safe_path = True
 
     except ValueError:
-        raise HTTPException(
-            status_code=403,
-            detail="Access to this file is not allowed."
+        print(
+            "WARNING: Stored file path is outside "
+            "the current uploads directory:",
+            file_path
         )
 
-    # Step 1: Delete Qdrant vectors
+    # Step 3: Delete document vectors from Qdrant
     try:
         delete_document_vectors(document_id)
 
@@ -247,7 +259,7 @@ def remove_document(document_id: str):
             detail=f"Unable to delete document vectors: {str(error)}"
         )
 
-    # Step 2: Delete SQLite metadata and suggested questions
+    # Step 4: Delete SQLite metadata and suggested questions
     try:
         deleted_document = delete_document(document_id)
 
@@ -266,22 +278,35 @@ def remove_document(document_id: str):
             detail=f"Unable to delete document metadata: {str(error)}"
         )
 
-    # Step 3: Delete original uploaded file
-    try:
-        if file_path.exists():
-            file_path.unlink()
+    # Step 5: Delete physical file only if its path is safe
+    file_deleted = False
 
-    except OSError as error:
-        raise HTTPException(
-            status_code=500,
-            detail=(
-                "Database records deleted, "
-                f"but file cleanup failed: {str(error)}"
+    if is_safe_path:
+
+        try:
+            if file_path.is_file():
+                file_path.unlink()
+                file_deleted = True
+
+        except OSError as error:
+            raise HTTPException(
+                status_code=500,
+                detail=(
+                    "Database records deleted, "
+                    f"but file cleanup failed: {str(error)}"
+                )
             )
+
+    else:
+        print(
+            "INFO: Skipping physical file deletion "
+            "because the stored path is outdated."
         )
 
+    # Step 6: Return deletion result
     return {
         "message": "Document deleted successfully!",
         "document_id": document_id,
-        "filename": deleted_document["filename"]
+        "filename": filename,
+        "file_deleted": file_deleted
     }

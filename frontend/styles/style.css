@@ -1,0 +1,472 @@
+
+/* ==========================================
+   OBSIDIAN BLACK — DOCUMENT INTELLIGENCE
+   Pitch Black + Electric Blue
+========================================== */
+
+:root {
+    color-scheme: dark;
+
+    --bg-main: #020305;
+    --bg-sidebar: #05070A;
+    --bg-card: #080B11;
+    --bg-card-hover: #0B111A;
+    --bg-input: #070A0F;
+
+    --border: #142333;
+    --border-hover: #006EAA;
+
+    --text-primary: #FFFFFF;
+    --text-secondary: #A0A8B5;
+    --text-muted: #687687;
+
+    --accent: #00AFFF;
+    --accent-hover: #35C0FF;
+    --accent-strong: #008CFF;
+
+    --accent-glow: 0 0 8px rgba(0, 175, 255, .45),
+                   0 0 24px rgba(0, 140, 255, .20);
+
+    --success: #22C55E;
+    --danger: #FF4D5E;
+    --danger-hover: #E52B43;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
+
+/* APP BACKGROUND */
+
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    background: var(--bg-main) !important;
+    color: var(--text-primary);
+}
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1500px;
+}
+
+/* SIDEBAR */
+
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] > div {
+    background: var(--bg-sidebar) !important;
+}
+
+[data-testid="stSidebar"] {
+    border-right: 1px solid var(--border);
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] a {
+    color: var(--text-secondary);
+}
+
+[data-testid="stSidebar"] a:hover {
+    color: var(--accent);
+    text-shadow: 0 0 10px rgba(0,175,255,.4);
+}
+
+/* TYPOGRAPHY */
+
+h1, h2, h3, h4, h5 {
+    color: var(--text-primary) !important;
+    font-weight: 650 !important;
+    letter-spacing: -0.5px;
+}
+
+p, label {
+    color: var(--text-secondary);
+}
+
+.stCaption {
+    color: var(--text-muted) !important;
+}
+
+/* DIVIDERS */
+
+hr {
+    border-color: var(--border) !important;
+}
+
+/* DEFAULT BUTTONS */
+
+.stButton > button {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    min-height: 42px;
+    font-weight: 600;
+    transition: all .2s ease;
+}
+
+.stButton > button:hover {
+    background: #091522;
+    color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: var(--accent-glow);
+}
+
+.stButton > button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* PRIMARY BUTTONS */
+
+.stButton > button[kind="primary"] {
+    background: var(--accent);
+    color: #020305;
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 12px rgba(0,175,255,.25);
+}
+
+.stButton > button[kind="primary"]:hover {
+    background: var(--accent-hover);
+    color: #020305;
+    box-shadow: var(--accent-glow);
+}
+
+/* DELETE BUTTON */
+
+[class*="st-key-delete_document_"] button {
+    background: rgba(255,77,94,.08) !important;
+    color: #FF6877 !important;
+    border: 1px solid rgba(255,77,94,.4) !important;
+}
+
+[class*="st-key-delete_document_"] button:hover {
+    background: var(--danger-hover) !important;
+    color: #FFFFFF !important;
+    border-color: var(--danger-hover) !important;
+}
+
+/* PREVIEW BUTTON */
+
+[class*="st-key-preview_document_"] a {
+    background: rgba(0,175,255,.08) !important;
+    color: var(--accent) !important;
+    border: 1px solid rgba(0,175,255,.5) !important;
+    border-radius: var(--radius-md) !important;
+    font-weight: 600 !important;
+    transition: all .2s ease;
+}
+
+[class*="st-key-preview_document_"] a:hover {
+    background: var(--accent) !important;
+    color: #020305 !important;
+    box-shadow: var(--accent-glow);
+}
+
+/* INPUTS */
+
+.stTextInput input,
+.stTextArea textarea,
+.stNumberInput input {
+    background: var(--bg-input) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-md) !important;
+}
+
+.stTextInput input:focus,
+.stTextArea textarea:focus,
+.stNumberInput input:focus {
+    border-color: var(--accent) !important;
+    box-shadow: var(--accent-glow) !important;
+}
+
+/* SELECT BOX */
+
+[data-testid="stSelectbox"] > div > div {
+    background: var(--bg-input);
+    border-color: var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+}
+
+/* FILE UPLOADER */
+
+[data-testid="stFileUploader"] {
+    background: var(--bg-card);
+    border: 1px dashed #16405D;
+    border-radius: var(--radius-lg);
+    padding: 12px;
+}
+
+[data-testid="stFileUploader"]:hover {
+    border-color: var(--accent);
+    box-shadow: var(--accent-glow);
+}
+
+/* METRIC CARDS */
+
+[data-testid="stMetric"] {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    transition: all .2s ease;
+}
+
+[data-testid="stMetric"]:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 16px rgba(0,175,255,.10);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--text-secondary) !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--text-primary) !important;
+}
+
+/* DOCUMENT CARDS */
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 10px;
+}
+
+/* EXPANDERS */
+
+[data-testid="stExpander"] {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+/* CHAT MESSAGES */
+
+[data-testid="stChatMessage"] {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+}
+
+/* CHAT INPUT */
+
+[data-testid="stChatInput"] {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+[data-testid="stChatInput"]:focus-within {
+    border-color: var(--accent);
+    box-shadow: var(--accent-glow);
+}
+
+/* TABLES */
+
+[data-testid="stTable"],
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+/* TABS */
+
+button[data-baseweb="tab"] {
+    color: var(--text-secondary);
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+/* ALERTS */
+
+[data-testid="stAlert"] {
+    border-radius: var(--radius-md);
+}
+
+/* CODE BLOCKS */
+
+.stCodeBlock {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #173047;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #007DBB;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .block-container {
+        padding: 1rem;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+    }
+}
+
+
+
+
+/* ==========================================
+   FORCE DARK AI CHAT INPUT
+========================================== */
+
+/* Bottom chat area */
+[data-testid="stBottom"],
+[data-testid="stBottom"] > div,
+[data-testid="stBottomBlockContainer"] {
+    background: #030609 !important;
+    background-color: #030609 !important;
+}
+
+/* Chat component and every nested wrapper */
+[data-testid="stChatInput"],
+[data-testid="stChatInput"] > div,
+[data-testid="stChatInput"] form,
+[data-testid="stChatInput"] [data-baseweb="textarea"],
+[data-testid="stChatInput"] [data-baseweb="base-input"] {
+    background: #080D14 !important;
+    background-color: #080D14 !important;
+    border-radius: 12px !important;
+}
+
+/* Chat input border */
+[data-testid="stChatInput"] {
+    border: 1px solid #17415F !important;
+    box-shadow: none !important;
+}
+
+/* Remove default inner borders and shadows */
+[data-testid="stChatInput"] textarea {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #EAF6FF !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Placeholder */
+[data-testid="stChatInput"] textarea::placeholder {
+    color: #71869A !important;
+    opacity: 1 !important;
+}
+
+/* Focus */
+[data-testid="stChatInput"]:focus-within {
+    border: 1px solid #008FD0 !important;
+    box-shadow: 0 0 12px rgba(0, 174, 255, 0.12) !important;
+}
+
+/* Send button */
+[data-testid="stChatInput"] button {
+    background: #08243A !important;
+    color: #00AEFF !important;
+    border: 1px solid #14527A !important;
+    border-radius: 9px !important;
+}
+
+[data-testid="stChatInput"] button:hover {
+    background: #087DB8 !important;
+    color: white !important;
+}
+
+
+/* ==========================================
+   CHAT INPUT — CLEAR CHAT STYLE GLOW
+========================================== */
+
+/* Normal state */
+[data-testid="stChatInput"] {
+    border: 1px solid #17415F !important;
+    border-radius: 14px !important;
+    background: #080D14 !important;
+    box-shadow: none !important;
+    transition: all 0.25s ease !important;
+}
+
+
+/* STRONG ELECTRIC BLUE CHAT GLOW */
+
+[data-testid="stChatInput"]:hover {
+    border: 1px solid #00AEFF !important;
+    box-shadow:
+        0 0 12px rgba(0, 174, 255, 0.55),
+        0 0 28px rgba(0, 174, 255, 0.35),
+        0 0 50px rgba(0, 174, 255, 0.18) !important;
+}
+
+[data-testid="stChatInput"]:focus-within {
+    border: 1px solid #00BFFF !important;
+    box-shadow:
+        0 0 12px rgba(0, 174, 255, 0.75),
+        0 0 30px rgba(0, 174, 255, 0.55),
+        0 0 55px rgba(0, 174, 255, 0.35),
+        0 0 80px rgba(0, 174, 255, 0.15) !important;
+}
+
+/* Keep inner input dark */
+[data-testid="stChatInput"] textarea,
+[data-testid="stChatInput"] [data-baseweb="textarea"],
+[data-testid="stChatInput"] [data-baseweb="base-input"] {
+    background: transparent !important;
+    color: #EAF6FF !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+
+/* FIX: Improve text visibility on blue primary buttons */
+
+.stButton button[kind="primary"],
+.stButton button[kind="primary"] p,
+.stButton button[kind="primary"] span,
+button[data-testid="stBaseButton-primary"],
+button[data-testid="stBaseButton-primary"] p,
+button[data-testid="stBaseButton-primary"] span {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-weight: 600 !important;
+}
+
+/* Keep disabled button text readable */
+.stButton button[kind="primary"]:disabled {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
